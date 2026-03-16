@@ -14,20 +14,20 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   {
-    label: 'Timeline',
+    label: 'Dashboard',
     href: '/dashboard',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
       </svg>
     ),
   },
   {
-    label: 'Upload Report',
+    label: 'Reports',
     href: '/dashboard/upload',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
     ),
   },
@@ -76,8 +76,13 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       {/* Sidebar - desktop */}
       <aside className="hidden md:flex md:flex-col md:w-64 bg-white border-r border-gray-200 fixed inset-y-0">
         {/* Logo */}
-        <div className="flex items-center h-16 px-6 border-b border-gray-200">
-          <span className="text-lg font-bold text-primary-600">HealthRecord AI</span>
+        <div className="flex items-center h-16 px-6 border-b border-gray-200 gap-2">
+          <div className="w-7 h-7 rounded-lg bg-primary-600 flex items-center justify-center shrink-0">
+            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <span className="text-base font-bold text-gray-900">CareChain</span>
         </div>
 
         {/* Nav links */}
@@ -105,8 +110,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               {user?.role?.[0] ?? 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">{user?.id ?? 'User'}</p>
-              <p className="text-xs text-gray-500">{user?.role ?? ''}</p>
+              <p className="text-sm font-medium text-gray-900 truncate">{user?.role ?? 'User'}</p>
+              <p className="text-xs text-gray-400 truncate">{user?.id ? `ID: ${user.id.slice(0, 8)}…` : ''}</p>
             </div>
           </div>
           <button
@@ -123,7 +128,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
       {/* Mobile header */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-20 bg-white border-b border-gray-200 h-16 flex items-center justify-between px-4">
-        <span className="text-lg font-bold text-primary-600">HealthRecord AI</span>
+        <div className="flex items-center gap-2">
+          <div className="w-7 h-7 rounded-lg bg-primary-600 flex items-center justify-center">
+            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <span className="text-base font-bold text-gray-900">CareChain</span>
+        </div>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="p-2 rounded-lg text-gray-600 hover:bg-gray-100"
@@ -176,8 +188,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               {user?.role?.[0] ?? 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">{user?.id ?? 'User'}</p>
-              <p className="text-xs text-gray-500">{user?.role ?? ''}</p>
+              <p className="text-sm font-medium text-gray-900 truncate">{user?.role ?? 'User'}</p>
+              <p className="text-xs text-gray-400 truncate">{user?.id ? `ID: ${user.id.slice(0, 8)}…` : ''}</p>
             </div>
           </div>
           <button

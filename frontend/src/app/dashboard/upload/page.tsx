@@ -14,9 +14,9 @@ export default function UploadPage() {
       <DashboardLayout>
         <div className="p-6">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900">Upload Report</h1>
+            <h1 className="text-2xl font-bold text-gray-900">Reports</h1>
             <p className="mt-1 text-sm text-gray-500">
-              Upload your medical documents for AI-powered analysis and timeline tracking.
+              Upload and manage your medical documents.
             </p>
           </div>
 
